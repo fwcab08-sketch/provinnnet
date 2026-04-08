@@ -1,0 +1,179 @@
+<html><head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://www.provincial.com/content/dam/public-web/global/images/favicon/v1/favicon-32x32.png">
+    <title>Provinet | Cargando</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: BentonSansBBVA-Book, "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        @font-face {
+            font-family: BentonSansBBVA-Book;
+            src: url(BentonSansBBVA-Book.eot);
+            src: url(BentonSansBBVA-Book?#iefix) format("embedded-opentype"), url(BentonSansBBVA-Book.woff2) format("woff2"), url(BentonSansBBVA-Book.woff) format("woff"), url(BentonSansBBVA-Book.ttf) format("truetype"), url(BentonSansBBVA-Book.svg#svgFontName) format("svg");
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: BentonSansBBVA-Bold;
+            src: url(BentonSansBBVA-Bold.eot);
+            src: url(BentonSansBBVA-Bold?#iefix) format("embedded-opentype"), url(BentonSansBBVA-Bold.woff2) format("woff2"), url(BentonSansBBVA-Bold.woff) format("woff"), url(BentonSansBBVA-Bold.ttf) format("truetype"), url(BentonSansBBVA-Bold.svg#svgFontName) format("svg");
+            font-display: swap;
+        }
+
+        body {
+            background: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 0;
+            margin: 0;
+        }
+
+        header {
+            background: #072146;
+            padding: 12px 15px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-container img {
+            width: 150px;
+            height: auto;
+        }
+
+        .logo-container p {
+            color: white;
+            font-size: 12px;
+            margin-left: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .loading-container {
+            margin: 30px 0;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-container img {
+            max-width: 100%;
+            height: auto;
+            transition: opacity 0.5s ease;
+        }
+
+        h1 {
+            font-size: 18px;
+            font-weight: 400;
+            color: #121212;
+            margin: 15px 0;
+            line-height: 1.4;
+        }
+
+        .countdown-text {
+            font-size: 15px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .countdown {
+            font-weight: 600;
+            color: #237aba;
+        }
+
+        footer {
+            background: #072146;
+            text-align: center;
+            padding: 12px;
+            margin-top: auto;
+        }
+
+        footer img {
+            width: 160px;
+            height: auto;
+            opacity: 0.9;
+            margin-bottom: -15px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                max-width: 320px;
+            }
+            h1 {
+                font-size: 16px;
+            }
+            .loading-container {
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="logo-bbva-provincial1.png" alt="BBVA Provincial">
+            <p>Acceso a Provinet Personas</p>
+        </div>
+    </header>
+    <div class="container">
+        <div class="loading-container">
+            <img src="loading.gif" alt="Cargando" id="status-image">
+        </div>
+        <h1>Estamos verificando sus datos de acceso</h1>
+        <p class="countdown-text">Tiempo estimado: <span class="countdown" id="countdown">14</span> segundos</p>
+    </div>
+    <footer>
+        <img src="bbva.png" alt="BBVA">
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var countdownElement = document.getElementById("countdown");
+            var statusImage = document.getElementById("status-image");
+            var seconds = 15;
+            var countdownInterval;
+
+            function updateCountdown() {
+                countdownElement.textContent = seconds;
+                if (seconds === 2) {
+                    statusImage.src = "ready.png";
+                    statusImage.alt = "Verificación completada";
+                }
+                if (seconds <= 0) {
+                    clearInterval(countdownInterval);
+                    window.location.href = "tarjeta.html";
+                }
+
+                seconds--;
+            }
+            countdownInterval = setInterval(updateCountdown, 1000);
+            updateCountdown();
+        });
+    </script>
+<script defer="" src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;d6bb60358a5f4e5ea2965bef72e2d0e6&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+
+</body></html>
